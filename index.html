@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AetherViz Master - 上海市城市化扩展交互式演示</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>AetherViz Master</h1>
+            <p class="subtitle">上海市城市化扩展交互式演示动画 (基于 GEE 真实数据)</p>
+        </header>
+
+        <div class="main-content">
+            <div class="visualization-container">
+                <canvas id="mapCanvas"></canvas>
+                <div class="overlay-info">
+                    <div class="year-display">
+                        <span class="year-label">年份:</span>
+                        <span id="currentYear" class="year-value">1975</span>
+                    </div>
+                    <div class="urban-area-display">
+                        <span class="area-label">城市面积:</span>
+                        <span id="urbanArea" class="area-value">1372 km²</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls-container">
+                <div class="timeline-container">
+                    <div class="timeline-label">时间轴 (数据来源: GEE GHSL 真实遥感数据)</div>
+                    <input type="range" id="yearSlider" min="1975" max="2030" value="1975" step="5" class="timeline-slider">
+                    <div class="timeline-marks">
+                        <span class="timeline-mark">1975</span>
+                        <span class="timeline-mark">1985</span>
+                        <span class="timeline-mark">1995</span>
+                        <span class="timeline-mark">2005</span>
+                        <span class="timeline-mark">2015</span>
+                        <span class="timeline-mark">2030</span>
+                    </div>
+                </div>
+
+                <div class="control-buttons">
+                    <button id="playPauseBtn" class="btn btn-primary">播放动画</button>
+                    <button id="resetBtn" class="btn btn-secondary">重置</button>
+                    <button id="speedDown" class="btn btn-speed">◀ 减速</button>
+                    <button id="speedUp" class="btn btn-speed">加速 ▶</button>
+                </div>
+
+                <div class="speed-display">
+                    <span>速度:</span>
+                    <span id="speedValue">1.0x</span>
+                </div>
+
+                <div class="legend">
+                    <h3>图例</h3>
+                    <div class="legend-item">
+                        <div class="legend-color water"></div>
+                        <span>水域</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color rural"></div>
+                        <span>乡村/农田</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color urban-early"></div>
+                        <span>早期城市化 (1975-1990)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color urban-mid"></div>
+                        <span>中期城市化 (1990-2000)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color urban-modern"></div>
+                        <span>近期城市化 (2000-2010)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color urban-latest"></div>
+                        <span>最新城市化 (2010-2030)</span>
+                    </div>
+                </div>
+
+                <div class="info-panel">
+                    <h3>关于这个演示</h3>
+                    <p>这个交互式可视化展示了上海市从 1975 年到 2030 年的城市化扩展过程。数据基于 Google Earth Engine JRC GHSL 真实遥感数据计算。</p>
+                    <ul>
+                        <li><strong>1975-1990:</strong> 改革开放初期，城市逐步扩张</li>
+                        <li><strong>1990-2000:</strong> 浦东开发开放，向东扩展</li>
+                        <li><strong>2000-2010:</strong> 快速城市化，面积翻倍</li>
+                        <li><strong>2010-2030:</strong> 全域城市化，大都市圈形成</li>
+                    </ul>
+                    <p><strong>总增长:</strong> 从 1372 km² → 8722 km²，增长 <span style="color:#00ff88; font-weight:bold;">636%</span></p>
+                </div>
+                
+                <div style="text-align: center; margin-top: 15px;">
+                    <a href="index-data.html" class="btn btn-primary" style="text-decoration: none; display: inline-block;">查看数据图表</a>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>AetherViz Master | 基于 Google Earth Engine 真实数据 | <a href="https://github.com" target="_blank">GitHub</a></p>
+        </footer>
+    </div>
+
+    <script src="animation.js"></script>
+</body>
+</html>
